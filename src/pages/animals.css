@@ -1,0 +1,85 @@
+.animals-container {
+  padding: 20px;
+}
+
+/* BOTÕES */
+.category-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.category-buttons button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.category-buttons button:hover {
+  background: #2563eb;
+}
+
+/* WRAPPER FIXO */
+.animals-wrapper {
+  overflow: hidden; /* impede tela inteira de arrastar */
+}
+
+/* ÁREA QUE ROLA */
+.animals-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+/* remove scroll feio */
+.animals-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.animals-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* CADA COLUNA */
+.animal-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 22%; /* 4 colunas na tela */
+}
+
+/* CARD */
+.animal-card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.animal-card:hover {
+  transform: translateY(-4px);
+}
+
+.animal-card span {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .animal-column {
+    min-width: 45%; /* 2 colunas visíveis no celular */
+  }
+}

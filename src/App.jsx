@@ -1,59 +1,28 @@
-import { useState } from "react";
-import Tabs from "./components/Tabs";
-import WordGrid from "./components/WordGrid";
-import { words } from "./data/words";
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Layout from "./layout/Layout";
+import HomePage from "./pages/HomePage";
+import AnimalsPage from "./pages/AnimalsPage";
+import ObjectsPage from "./pages/ObjectsPage";
+import ReadyPhrasesPage from "./pages/ReadyPhrasesPage";
+import BuilderPage from "./pages/BuilderPage";
+import CustomHousePage from "./pages/CustomHousePage";
+import MenuPage from "./pages/MenuPage";
 function App() {
-  const [sentence, setSentence] = useState("");
-
-  const addWord = (word) => {
-    setSentence((prev) => prev + " " + word);
-  };
-
-  const clearSentence = () => {
-    setSentence("");
-  };
-
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>🧠 Comunicador AAC</h1>
-
-      <div style={{
-        minHeight: "60px",
-        border: "2px solid #333",
-        padding: "10px",
-        marginBottom: "20px"
-      }}>
-        {sentence}
-      </div>
-
-      <input
-        type="text"
-        placeholder="Digite algo..."
-        value={sentence}
-        onChange={(e) => setSentence(e.target.value)}
-        style={{ width: "100%", padding: "10px", marginBottom: "10px" }}
-      />
-
-      <button onClick={clearSentence} style={{ marginBottom: "20px" }}>
-        ❌ Limpar
-      </button>
-
-      <Tabs>
-        {(activeTab) => {
-          if (activeTab === "gerador") {
-            return <p>Use as abas acima para montar a frase 👆</p>;
-          }
-
-          return (
-            <WordGrid
-              words={words[activeTab]}
-              onSelect={addWord}
-            />
-          );
-        }}
-      </Tabs>
-    </div>
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          {/* Home agora é "/" */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/animais" element={<AnimalsPage />} />
+          <Route path="/objetos" element={<ObjectsPage />} />
+          <Route path="/frases" element={<ReadyPhrasesPage />} />
+          <Route path="/builder" element={<BuilderPage />} />
+          <Route path="/casa" element={<CustomHousePage />} />
+          <Route path="/menu" element={<MenuPage />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
   );
 }
 
