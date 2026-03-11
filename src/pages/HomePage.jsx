@@ -1,41 +1,104 @@
 import { useNavigate } from "react-router-dom";
-import { PawPrint, Home } from "lucide-react";
+import {
+  PawPrint,
+  Home,
+  Apple,
+  Briefcase,
+  MessageCircle,
+  BookOpen
+} from "lucide-react";
+
+import logo from "../assets/logo512.png";
 
 export default function HomePage() {
+
   const navigate = useNavigate();
 
   return (
     <div className="home-container">
 
-      <header className="home-header">
-        <h2 className="logo">Explora+</h2>
-      </header>
+      {/* HEADER */}
+
+      <div className="home-header">
+        <img src={logo} alt="Explora+" className="app-logo" />
+      </div>
+
+
+      {/* HERO */}
 
       <section className="hero">
+
         <h1>
           Aprenda de forma <span>inteligente</span>
         </h1>
-        <p>Toque. Escute. Descubra.</p>
+
+        <p>
+          Toque Escute Descubra
+        </p>
+
       </section>
 
-      <section className="main-cards">
 
-        <div
-          className="feature-card"
-          onClick={() => navigate("/animais")}
-        >
-          <PawPrint size={36} />
-          <h3>Animais</h3>
-          <p>Explore o mundo animal</p>
-        </div>
+      {/* CATEGORIAS */}
 
-        <div
-          className="feature-card"
-          onClick={() => navigate("/objetos")}
-        >
-          <Home size={36} />
-          <h3>Objetos</h3>
-          <p>Aprenda objetos do dia a dia</p>
+      <section className="categories">
+
+        <h2 className="categories-title">
+          Categorias
+        </h2>
+
+        <div className="categories-grid">
+
+          <div
+            className="category-card animals"
+            onClick={() => navigate("/animais")}
+          >
+            <div className="icon-box">
+              <PawPrint size={28} />
+            </div>
+
+            <h3>Animais</h3>
+            <p>Explore a fauna</p>
+          </div>
+
+
+          <div
+            className="category-card objects"
+            onClick={() => navigate("/objetos")}
+          >
+            <div className="icon-box">
+              <Home size={28} />
+            </div>
+
+            <h3>Objetos</h3>
+            <p>Dia a dia</p>
+          </div>
+
+
+          <div
+            className="category-card foods"
+            onClick={() => navigate("/alimentos")}
+          >
+            <div className="icon-box">
+              <Apple size={28} />
+            </div>
+
+            <h3>Alimentos</h3>
+            <p>Frutas e comidas</p>
+          </div>
+
+
+          <div
+            className="category-card jobs"
+            onClick={() => navigate("/profissoes")}
+          >
+            <div className="icon-box">
+              <Briefcase size={28} />
+            </div>
+
+            <h3>Profissões</h3>
+            <p>O que as pessoas fazem</p>
+          </div>
         </div>
 
       </section>

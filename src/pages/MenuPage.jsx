@@ -1,13 +1,23 @@
-import { Info, Mail, BookOpen } from "lucide-react";
+import { Info, Mail, BookOpen, Heart, Globe } from "lucide-react";
+import logo from "../assets/logo512.png";
 
 export default function MenuPage() {
+
+  const openLink = (url) => {
+    window.open(url, "_blank");
+  };
+
   return (
     <div className="menu-page">
 
-      <h1>Menu</h1>
+      {/* LOGO */}
+      <div className="menu-header">
+        <img src={logo} alt="Explora+" className="menu-logo" />
+      </div>
 
       <div className="menu-list">
 
+        {/* SOBRE */}
         <div className="menu-card">
 
           <div className="menu-icon">
@@ -16,13 +26,17 @@ export default function MenuPage() {
 
           <div className="menu-text">
             <span>Sobre o aplicativo</span>
-            <small>Entenda o objetivo do Explora+</small>
+            <small>Conheça o objetivo do Explora+</small>
           </div>
 
         </div>
 
-
-        <div className="menu-card">
+        <div
+          className="menu-card"
+          onClick={() =>
+            openLink("https://alexrx1.github.io/link-tree-dg/")
+          }
+        >
 
           <div className="menu-icon">
             <Mail size={20} />
@@ -35,16 +49,15 @@ export default function MenuPage() {
 
         </div>
 
-
-        <div className="menu-card">
+        <div className="menu-card support">
 
           <div className="menu-icon">
-            <BookOpen size={20} />
+            <Heart size={20} />
           </div>
 
           <div className="menu-text">
-            <span>Saiba mais</span>
-            <small>Aprenda mais sobre comunicação</small>
+            <span>Apoiar o projeto</span>
+            <small>Ajude o Explora+ a crescer</small>
           </div>
 
         </div>

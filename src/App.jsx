@@ -7,12 +7,32 @@ import ReadyPhrasesPage from "./pages/ReadyPhrasesPage";
 import BuilderPage from "./pages/BuilderPage";
 import CustomHousePage from "./pages/CustomHousePage";
 import MenuPage from "./pages/MenuPage";
+import FoodsPage from "./pages/FoodsPage";
+import { useState, useEffect } from "react";
+import SplashScreen from "./components/SplashScreen";
+import JobsPage from "./pages/JobsPage";
+
+
 function App() {
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+
+    setTimeout(() => {
+      setLoading(false);
+    }, 3000);
+
+  }, []);
+
+  if (loading) {
+    return <SplashScreen />;
+  }
+
   return (
     <BrowserRouter>
       <Layout>
         <Routes>
-          {/* Home agora é "/" */}
           <Route path="/" element={<HomePage />} />
           <Route path="/animais" element={<AnimalsPage />} />
           <Route path="/objetos" element={<ObjectsPage />} />
@@ -20,6 +40,8 @@ function App() {
           <Route path="/builder" element={<BuilderPage />} />
           <Route path="/casa" element={<CustomHousePage />} />
           <Route path="/menu" element={<MenuPage />} />
+          <Route path="/alimentos" element={<FoodsPage />} />
+          <Route path="/profissoes" element={<JobsPage />} />
         </Routes>
       </Layout>
     </BrowserRouter>
